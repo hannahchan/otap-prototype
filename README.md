@@ -62,7 +62,7 @@ OTAP uses **gRPC with bidirectional streaming**. There are three separate servic
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        OTAP Server                               │
+│                        OTAP Server                              │
 ├─────────────────────┬─────────────────────┬─────────────────────┤
 │ ArrowTracesService  │ ArrowLogsService    │ ArrowMetricsService │
 │                     │                     │                     │
@@ -156,7 +156,7 @@ The `record` field in ArrowPayload contains data in Arrow's **IPC Streaming Form
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Arrow IPC Stream                          │
+│                    Arrow IPC Stream                         │
 ├──────────────┬──────────────────┬──────────────┬────────────┤
 │    Schema    │ DictionaryBatch  │ RecordBatch  │ RecordBatch│
 │   Message    │    Message(s)    │   Message    │   Message  │
@@ -203,7 +203,7 @@ OTAP uses a **normalized, star-schema data model**. Instead of embedding all att
 ┌─────────────────────────────────┼─────────────────────────────────┐
 │                                 │                                 │
 │  ┌──────────────────────────────┴──────────────────────────────┐  │
-│  │                          SPANS                               │  │
+│  │                          SPANS                              │  │
 │  │  id, trace_id, span_id, name, start_time, duration,         │  │
 │  │  resource_id, scope_id, status, kind, ...                   │  │
 │  └──────────────────────────────┬──────────────────────────────┘  │
@@ -211,10 +211,10 @@ OTAP uses a **normalized, star-schema data model**. Instead of embedding all att
 └─────────────────────────────────┼─────────────────────────────────┘
          │              │         │         │              │
          ▼              ▼         ▼         ▼              ▼
-   ┌──────────┐  ┌──────────┐  ┌─────┐  ┌──────────┐  ┌──────────┐
-   │SPAN_ATTRS│  │SPAN_EVENTS│ │SCOPE│  │SPAN_LINKS│  │SPAN_LINK │
-   │          │  │          │  │ATTRS│  │          │  │  _ATTRS  │
-   └──────────┘  └────┬─────┘  └─────┘  └────┬─────┘  └──────────┘
+   ┌──────────┐  ┌───────────┐  ┌─────┐  ┌──────────┐  ┌──────────┐
+   │SPAN_ATTRS│  │SPAN_EVENTS│  │SCOPE│  │SPAN_LINKS│  │SPAN_LINK │
+   │          │  │           │  │ATTRS│  │          │  │  _ATTRS  │
+   └──────────┘  └────┬──────┘  └─────┘  └────┬─────┘  └──────────┘
                       │                      │
                       ▼                      ▼
                ┌────────────┐         ┌────────────┐
